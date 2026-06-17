@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Sadeepa! 💕🐱</title>
+
+    <!-- EmailJS SDK for sending the answer to your email -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js">
+    </script>
+
+    <style>
+        :root {
+            --pink-light: #fff0f5;
+            --pink: #ffb6c1;
+            --pink-mid: #ff85a2;
+            --pink-dark: #e8577a;
+            --white: #fff;
+            --text: #5a3e4b;
+            --shadow: 0 8px 32px rgba(255, 133, 162, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe0ec 0%, #ffc8d6 25%, #ffd6e0 50%, #ffc2d1 75%, #ffe0ec 100%);
+            background-size: 400% 400%;
+            animation: bgShift 12s ease infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Poppins', 'Georgia', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+            position: relative;
+        }
+
+        @keyframes bgShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 0%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+        }
+
+        /* ============ FLOATING ELEMENTS CONTAINER ============ */
+        .floating-world {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floater {
+            position: absolute;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+            font-size: 1.5rem;
+            pointer-events: none;
+            user-select: none;
+            filter: drop-shadow(0 2px 4px rgba(255, 133, 162, 0.4));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatDiagonal {
+            0% {
+                transform: translate(0, 105vh) rotate(0deg) scale(0.4);
+                opacity: 0;
+            }
+            8% {
+                opacity: 0.65;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translate(80px, -15vh) rotate(300deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floatWiggle {
+            0% {
+                transform: translateY(105vh) translateX(0) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            25% {
+                transform: translateY(75vh) translateX(30px) rotate(15deg) scale(0.8);
+            }
+            50% {
+                transform: translateY(45vh) translateX(-25px) rotate(-10deg) scale(1);
+            }
+            75% {
+                transform: translateY(20vh) translateX(15px) rotate(8deg) scale(1.1);
+            }
+            95% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-15vh) translateX(-10px) rotate(-5deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* ============ MAIN CARD ============ */
+        .main-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 2.5rem 2rem 2rem;
+            max-width: 500px;
+            width: 92%;
+            box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2.5px solid rgba(255, 182, 193, 0.5);
+            animation: cardEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                transform: translateY(40px) scale(0.9);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .main-card.shake {
+            animation: cardShake 0.6s ease;
+        }
+
+        @keyframes cardShake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            15% {
+                transform: translateX(-8px) rotate(-1deg);
+            }
+            30% {
+                transform: translateX(8px) rotate(1deg);
+            }
+            45% {
+                transform: translateX(-6px) rotate(-0.5deg);
+            }
+            60% {
+                transform: translateX(6px) rotate(0.5deg);
+            }
+            75% {
+                transform: translateX(-3px);
+            }
+            90% {
+                transform: translateX(3px);
+            }
+        }
+
+        /* Kitten ears on card */
+        .card-ears {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 60px;
+            z-index: 11;
+        }
+        .card-ear {
+            width: 44px;
+            height: 50px;
+            background: #ffb6c1;
+            border-radius: 50% 50% 20% 20%;
+            position: relative;
+            box-shadow: 0 -3px 10px rgba(255, 133, 162, 0.3);
+            animation: earWiggle 3s ease-in-out infinite;
+        }
+        .card-ear::after {
+            content: '';
+            position: absolute;
+            inset: 8px 8px 12px 8px;
+            background: #ffc8d6;
+            border-radius: 50% 50% 30% 30%;
+        }
+        .card-ear.left {
+            transform: rotate(-12deg);
+            animation-delay: 0s;
+        }
+        .card-ear.right {
+            transform: rotate(12deg);
+            animation-delay: 0.15s;
+        }
+        @keyframes earWiggle {
+            0%,
+            100% {
+                transform: rotate(-12deg);
+            }
+            25% {
+                transform: rotate(-18deg);
+            }
+            50% {
+                transform: rotate(-8deg);
+            }
+            75% {
+                transform: rotate(-16deg);
+            }
+        }
+        .card-ear.right {
+            animation-name: earWiggleRight;
+        }
+        @keyframes earWiggleRight {
+            0%,
+            100% {
+                transform: rotate(12deg);
+            }
+            25% {
+                transform: rotate(18deg);
+            }
+            50% {
+                transform: rotate(8deg);
+            }
+            75% {
+                transform: rotate(16deg);
+            }
+        }
+
+        /* Kitten face at top */
+        .kitten-top {
+            font-size: 3.5rem;
+            margin-bottom: 0.3rem;
+            animation: kittenBounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+        @keyframes kittenBounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-14px);
+            }
+            50% {
+                transform: translateY(0);
+            }
+            70% {
+                transform: translateY(-6px);
+            }
+            85% {
+                transform: translateY(0);
+            }
+        }
+
+        /* Title */
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 8px rgba(232, 87, 122, 0.2);
+        }
+        .title .sparkle {
+            display: inline-block;
+            animation: sparklePop 1.5s ease-in-out infinite;
+        }
+        .title .sparkle:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .title .sparkle:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .title .sparkle:nth-child(3) {
+            animation-delay: 1s;
+        }
+        @keyframes sparklePop {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* Subtitle / Question */
+        .question-text {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            transition: all 0.4s ease;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+        .question-text .emoji-inline {
+            font-size: 1.4rem;
+            display: inline-block;
+            animation: inlineWiggle 1.8s ease-in-out infinite;
+        }
+        @keyframes inlineWiggle {
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+            25% {
+                transform: rotate(12deg);
+            }
+            75% {
+                transform: rotate(-12deg);
+            }
+        }
+
+        /* Buttons container */
+        .buttons-row {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: all 0.4s ease;
+        }
+
+        /* Base button */
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 0.03em;
+            position: relative;
+            overflow: hidden;
+            outline: none;
+            font-family: inherit;
+        }
+        .btn:active {
+            transform: scale(0.93);
+        }
+
+        /* Yes Button */
+        .btn-yes {
+            background: linear-gradient(135deg, #ff85a2, #e8577a);
+            color: #fff;
+            font-size: 1.35rem;
+            padding: 1rem 2.8rem;
+            box-shadow: 0 6px 24px rgba(232, 87, 122, 0.45);
+            animation: yesPulse 2.5s ease-in-out infinite;
+            z-index: 2;
+        }
+        .btn-yes:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 10px 32px rgba(232, 87, 122, 0.55);
+            background: linear-gradient(135deg, #ff9ab5, #f06085);
+        }
+        .btn-yes::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 53px;
+            background: linear-gradient(135deg, #ffb6c1, #ff85a2, #ffb6c1);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+            animation: yesGlow 2.5s ease-in-out infinite;
+        }
+        @keyframes yesGlow {
+            0%,
+            100% {
+                opacity: 0.25;
+            }
+            50% {
+                opacity: 0.55;
+            }
+        }
+        @keyframes yesPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.04);
+            }
+        }
+        .btn-yes.grow-bigger {
+            animation: yesGrow 0.5s ease forwards;
+        }
+        @keyframes yesGrow {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* No Button */
+        .btn-no {
+            background: #fff;
+            color: #c97a8e;
+            border: 2.5px solid #f0c4d0;
+            font-size: 1rem;
+            padding: 0.75rem 1.8rem;
+            box-shadow: 0 3px 12px rgba(200, 150, 160, 0.2);
+            transition: all 0.35s ease;
+        }
+        .btn-no:hover {
+            background: #fff5f7;
+            border-color: #e8b4c0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(200, 150, 160, 0.3);
+        }
+        .btn-no.shrink {
+            transform: scale(0.85);
+            opacity: 0.7;
+        }
+
+        /* Response area */
+        .response-area {
+            margin-top: 1.5rem;
+            min-height: 60px;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .response-msg {
+            font-size: 1.1rem;
+            color: var(--text);
+            font-weight: 600;
+            animation: fadeInUp 0.5s ease;
+            text-align: center;
+            line-height: 1.5;
+        }
+        @keyframes fadeInUp {
+            0% {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Celebration burst */
+        .celebration-burst {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        .burst-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: burstOut 1.2s cubic-bezier(0, 0.7, 0.3, 1) forwards;
+            font-size: 2rem;
+        }
+        @keyframes burstOut {
+            0% {
+                transform: translate(0, 0) scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--bx), var(--by)) scale(1.8) rotate(var(--br));
+                opacity: 0;
+            }
+        }
+
+        /* Confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* Sad kitten */
+        .sad-kitten {
+            font-size: 3rem;
+            animation: sadDrop 0.7s ease forwards;
+        }
+        @keyframes sadDrop {
+            0% {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            60% {
+                transform: translateY(5px);
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Paw cursor trail */
+        .paw-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 200;
+            font-size: 1.3rem;
+            animation: pawFade 0.8s ease-out forwards;
+        }
+        @keyframes pawFade {
+            0% {
+                opacity: 0.8;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.3) rotate(40deg) translateY(-30px);
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 480px) {
+            .main-card {
+                padding: 2rem 1.2rem 1.5rem;
+                border-radius: 22px;
+            }
+            .title {
+                font-size: 1.5rem;
+            }
+            .question-text {
+                font-size: 1rem;
+                min-height: 40px;
+            }
+            .btn-yes {
+                font-size: 1.1rem;
+                padding: 0.8rem 2rem;
+            }
+            .btn-no {
+                font-size: 0.9rem;
+                padding: 0.65rem 1.4rem;
+            }
+            .card-ears {
+                gap: 40px;
+                top: -18px;
+            }
+            .card-ear {
+                width: 34px;
+                height: 40px;
+            }
+            .kitten-top {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ FLOATING WORLD ============ -->
+    <div class="floating-world" id="floatingWorld"></div>
+
+    <!-- ============ CELEBRATION BURST CONTAINER ============ -->
+    <div class="celebration-burst" id="celebrationBurst"></div>
+
+    <!-- ============ CONFETTI CANVAS ============ -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ============ MAIN CARD ============ -->
+    <div class="main-card" id="mainCard">
+        <!-- Kitty ears -->
+        <div class="card-ears">
+            <div class="card-ear left"></div>
+            <div class="card-ear right"></div>
+        </div>
+
+        <!-- Kitten face -->
+        <div class="kitten-top">🐱</div>
+
+        <!-- Title -->
+        <h1 class="title">
+            <span class="sparkle">✨</span> Hey Sadeepa! <span class="sparkle">✨</span>
+        </h1>
+
+        <!-- Question -->
+        <p class="question-text" id="questionText">
+            I have something really special to ask you...
+            <span class="emoji-inline">💕</span>
+        </p>
+        <p class="question-text" id="mainQuestion" style="font-weight:700; font-size:1.3rem; color:#e8577a;">
+            Will you go on a date with me? 🥰🐱
+        </p>
+
+        <!-- Buttons -->
+        <div class="buttons-row" id="buttonsRow">
+            <button class="btn btn-yes" id="btnYes" onclick="handleYes()">
+                Yes! 💖
+            </button>
+            <button class="btn btn-no" id="btnNo" onclick="handleNo()">
+                No...
+            </button>
+        </div>
+
+        <!-- Response -->
+        <div class="response-area" id="responseArea"></div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  CONFIGURATION - SET UP EMAILJS TO GET THE ANSWER IN YOUR EMAIL
+        // ============================================================
+        //  1. Go to https://www.emailjs.com/ and create a FREE account
+        //  2. In the dashboard, go to "Email Services" → Add a service
+        //     (choose Gmail or your preferred email provider)
+        //  3. Go to "Email Templates" → Create a new template
+        //     Use these variables in your template:
+        //       {{to_email}}  - your email address
+        //       {{answer}}    - will be "YES! 🎉" or "No 💔"
+        //       {{name}}      - "Sadeepa"
+        //       {{message}}   - the full response message
+        //  4. Copy your PUBLIC KEY, SERVICE ID, and TEMPLATE ID below:
+        // ============================================================
+
+        const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY_HERE'; // ← Replace with your Public Key
+        const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID_HERE'; // ← Replace with your Service ID
+        const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID_HERE'; // ← Replace with your Template ID
+        const YOUR_EMAIL = 'your-email@example.com'; // ← Your email address to receive the answer
+
+        // Initialize EmailJS (only if credentials are provided)
+        let emailJSReady = false;
+        if (
+            EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY_HERE' &&
+            EMAILJS_SERVICE_ID !== 'YOUR_SERVICE_ID_HERE' &&
+            EMAILJS_TEMPLATE_ID !== 'YOUR_TEMPLATE_ID_HERE'
+        ) {
+            try {
+                emailjs.init(EMAILJS_PUBLIC_KEY);
+                emailJSReady = true;
+                console.log('✅ EmailJS initialized successfully!');
+            } catch (e) {
+                console.warn('⚠️ EmailJS init failed. Check your credentials.', e);
+            }
+        } else {
+            console.log(
+                '📝 EmailJS not configured yet. The answer will be shown on screen.\n' +
+                '   To get email notifications, follow the setup instructions in the code.'
+            );
+        }
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let noClickCount = 0;
+        let answerFinalized = false;
+        const maxNoClicks = 3; // 1 initial + 2 confirmations = 3 clicks to say no
+
+        // ============================================================
+        //  DOM ELEMENTS
+        // ============================================================
+        const mainCard = document.getElementById('mainCard');
+        const questionText = document.getElementById('questionText');
+        const mainQuestion = document.getElementById('mainQuestion');
+        const buttonsRow = document.getElementById('buttonsRow');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const responseArea = document.getElementById('responseArea');
+        const celebrationBurst = document.getElementById('celebrationBurst');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const floatingWorld = document.getElementById('floatingWorld');
+
+        // ============================================================
+        //  CREATE FLOATING ELEMENTS (hearts, paws, kittens, sparkles)
+        // ============================================================
+        const floaterEmojis = [
+            '❤️', '💕', '💖', '💗', '💝', '💘', '🐾', '🐱', '😻', '🌸',
+            '💐', '🩷', '🎀', '✨', '🌟', '💫', '🐈', '🧶', '🍥', '🪽',
+            '💞', '♥️', '🩵', '🐱‍👤', '🐱‍🐉', '😸', '💓',
+        ];
+
+        function createFloater() {
+            const el = document.createElement('span');
+            el.classList.add('floater');
+            el.textContent = floaterEmojis[Math.floor(Math.random() * floaterEmojis.length)];
+            el.style.left = Math.random() * 92 + '%';
+            el.style.fontSize = (Math.random() * 2 + 1.2) + 'rem';
+            const duration = Math.random() * 10 + 8;
+            el.style.animationDuration = duration + 's';
+            const animChoice = Math.random();
+            if (animChoice < 0.45) {
+                el.style.animationName = 'floatUp';
+            } else if (animChoice < 0.8) {
+                el.style.animationName = 'floatWiggle';
+            } else {
+                el.style.animationName = 'floatDiagonal';
+            }
+            el.style.animationDelay = '0s';
+            floatingWorld.appendChild(el);
+
+            // Remove after animation
+            setTimeout(() => {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, (duration + 1) * 1000);
+        }
+
+        // Spawn initial floaters
+        for (let i = 0; i < 18; i++) {
+            setTimeout(() => createFloater(), i * 400);
+        }
+        // Keep spawning
+        setInterval(() => {
+            if (floatingWorld.children.length < 30) {
+                createFloater();
+            }
+        }, 1500);
+
+        // ============================================================
+        //  PAW CURSOR TRAIL
+        // ============================================================
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() < 0.25) { // throttle
+                const paw = document.createElement('span');
+                paw.classList.add('paw-trail');
+                paw.textContent = '🐾';
+                paw.style.left = e.clientX + 'px';
+                paw.style.top = e.clientY + 'px';
+                document.body.appendChild(paw);
+                setTimeout(() => {
+                    if (paw.parentNode) paw.parentNode.removeChild(paw);
+                }, 800);
+            }
+        });
+
+        // ============================================================
+        //  HANDLE YES
+        // ============================================================
+        function handleYes() {
+            if (answerFinalized) return;
+            answerFinalized = true;
+
+            // Send email
+            sendEmail('YES! 🎉', 'Sadeepa said YES to the date! 💕🐱🎉');
+
+            // Hide buttons
+            buttonsRow.style.opacity = '0';
+            buttonsRow.style.pointerEvents = 'none';
+            buttonsRow.style.transition = 'all 0.5s ease';
+
+            // Update text
+            questionText.innerHTML = '';
+            mainQuestion.innerHTML =
+                '<span style="font-size:1.6rem;">YAYYYYY!!! 🎉💖🐱</span><br><span style="font-size:1rem;">You just made someone the happiest person ever!</span>';
+            mainQuestion.style.color = '#e8577a';
+            mainQuestion.style.fontSize = '1.3rem';
+
+            responseArea.innerHTML =
+                '<p class="response-msg" style="font-size:1.3rem; color:#e8577a;">💕 Can\'t wait for our date, Sadeepa! 🐱✨</p>';
+
+            // Celebration burst
+            triggerCelebrationBurst();
+            triggerConfetti();
+
+            // Make card bounce
+            mainCard.style.transform = 'scale(1.03)';
+            setTimeout(() => { mainCard.style.transform = 'scale(1)'; }, 300);
+        }
+
+        // ============================================================
+        //  HANDLE NO (with confirmation loop)
+        // ============================================================
+        function handleNo() {
+            if (answerFinalized) return;
+            noClickCount++;
+
+            if (noClickCount === 1) {
+                // First "No" → Ask "Are you sure?"
+                questionText.innerHTML =
+                    'Are you sure that\'s the correct answer? <span style="font-size:1.5rem;">🥺</span>';
+                mainQuestion.innerHTML = 'Think about all the cute kittens... 🐱💕';
+                mainQuestion.style.color = '#c97a8e';
+                btnNo.textContent = 'I\'m sure... 😔';
+                btnNo.classList.add('shrink');
+                btnYes.classList.add('grow-bigger');
+                responseArea.innerHTML =
+                    '<p class="response-msg" style="color:#c97a8e;">The kittens would be so sad... look at this face: 😿</p>';
+                mainCard.classList.add('shake');
+                setTimeout(() => mainCard.classList.remove('shake'), 600);
+
+            } else if (noClickCount === 2) {
+                // Second "No" → Ask one more time
+                questionText.innerHTML =
+                    'Really really sure? <span style="font-size:1.5rem;">💔</span>';
+                mainQuestion.innerHTML =
+                    'This is your last chance to reconsider... the kittens are crying! 😿🐱💔';
+                mainQuestion.style.color = '#b06075';
+                btnNo.textContent = 'Yes, I\'m really sure... 💔';
+                btnNo.classList.add('shrink');
+                btnNo.style.transform = 'scale(0.75)';
+                btnNo.style.opacity = '0.6';
+                btnYes.classList.add('grow-bigger');
+                btnYes.style.transform = 'scale(1.2)';
+                btnYes.style.animation = 'yesPulse 1.2s ease-in-out infinite';
+                responseArea.innerHTML =
+                    '<p class="response-msg" style="color:#b06075;">🐱💔 <strong>Last chance!</strong> The kittens are hoping you\'ll change your mind...</p>';
+                mainCard.classList.add('shake');
+                setTimeout(() => mainCard.classList.remove('shake'), 600);
+
+            } else if (noClickCount >= maxNoClicks) {
+                // Third "No" → Final answer
+                answerFinalized = true;
+
+                // Send email
+                sendEmail('No 💔', 'Sadeepa said no... after 3 attempts. 💔🐱');
+
+                // Hide buttons
+                buttonsRow.style.opacity = '0';
+                buttonsRow.style.pointerEvents = 'none';
+                buttonsRow.style.transition = 'all 0.5s ease';
+
+                questionText.innerHTML = '';
+                mainQuestion.innerHTML =
+                    '<span style="font-size:1.3rem;">Aww... okay... 💔</span><br><span style="font-size:0.9rem;">I respect your answer, Sadeepa.</span>';
+                mainQuestion.style.color = '#8b5e6b';
+
+                responseArea.innerHTML =
+                    '<div class="sad-kitten">😿💔</div>' +
+                    '<p class="response-msg" style="color:#8b5e6b; margin-top:0.5rem;">The kittens understand... but they\'ll miss the date. 🐱💔<br>Maybe someday the stars will align... ✨</p>';
+
+                mainCard.style.transform = 'scale(0.97)';
+                setTimeout(() => { mainCard.style.transform = 'scale(1)'; }, 400);
+
+                // Gentle sad sparkles
+                triggerGentleSparkles();
+            }
+        }
+
+        // ============================================================
+        //  SEND EMAIL VIA EMAILJS
+        // ============================================================
+        function sendEmail(answer, message) {
+            if (!emailJSReady) {
+                console.log('📧 Email not sent (EmailJS not configured). Answer was: ' + answer);
+                console.log('   Message: ' + message);
+                // Show a small notification on screen
+                const notice = document.createElement('div');
+                notice.style.cssText = `
+                    position: fixed; bottom: 20px; right: 20px; z-index: 300;
+                    background: #fff; border: 2px solid #ffb6c1; border-radius: 12px;
+                    padding: 12px 18px; font-size: 0.85rem; color: #5a3e4b;
+                    box-shadow: 0 4px 16px rgba(0,0,0,0.1); max-width: 280px;
+                    animation: fadeInUp 0.5s ease;
+                `;
+                notice.innerHTML = '📝 <strong>Heads up:</strong> EmailJS isn\'t set up yet.<br>Answer recorded: <strong>' +
+                    answer + '</strong>';
+                document.body.appendChild(notice);
+                setTimeout(() => {
+                    notice.style.opacity = '0';
+                    notice.style.transition = 'opacity 0.5s';
+                    setTimeout(() => notice.remove(), 500);
+                }, 5000);
+                return;
+            }
+
+            const templateParams = {
+                to_email: YOUR_EMAIL,
+                answer: answer,
+                name: 'Sadeepa',
+                message: message,
+                date: new Date().toLocaleString(),
+            };
+
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+                .then((response) => {
+                    console.log('✅ Email sent successfully!', response.status, response.text);
+                })
+                .catch((error) => {
+                    console.warn('⚠️ Failed to send email:', error);
+                    // Still show on-screen that the answer was recorded
+                    console.log('📝 Answer was: ' + answer + ' | ' + message);
+                });
+        }
+
+        // ============================================================
+        //  CELEBRATION BURST (hearts & kittens explode outward)
+        // ============================================================
+        function triggerCelebrationBurst() {
+            const burstEmojis = ['❤️', '💕', '💖', '💗', '💝', '🐱', '😻', '✨', '🎉', '💐', '🌸', '🩷', '💞', '🐾', '🌟'];
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+
+            for (let i = 0; i < 60; i++) {
+                const particle = document.createElement('span');
+                particle.classList.add('burst-particle');
+                particle.textContent = burstEmojis[Math.floor(Math.random() * burstEmojis.length)];
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.setProperty('--bx', (Math.random() - 0.5) * 700 + 'px');
+                particle.style.setProperty('--by', (Math.random() - 0.5) * 700 + 'px');
+                particle.style.setProperty('--br', (Math.random() * 720 - 360) + 'deg');
+                particle.style.animationDuration = (Math.random() * 1 + 1) + 's';
+                particle.style.fontSize = (Math.random() * 2.5 + 1.5) + 'rem';
+                celebrationBurst.appendChild(particle);
+
+                setTimeout(() => {
+                    if (particle.parentNode) particle.parentNode.removeChild(particle);
+                }, 1400);
+            }
+        }
+
+        // ============================================================
+        //  CONFETTI CANVAS
+        // ============================================================
+        function triggerConfetti() {
+            const canvas = confettiCanvas;
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const confettiPieces = [];
+            const colors = ['#ffb6c1', '#ff85a2', '#e8577a', '#ffc8d6', '#fff', '#ffe0ec', '#ffd1dc', '#ff9ab5',
+            '#ff6b8a'];
+            const shapes = ['❤️', '🐱', '🐾', '✨', '💕', '🌸'];
+
+            for (let i = 0; i < 150; i++) {
+                confettiPieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 12 + 6,
+                    h: Math.random() * 12 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: (Math.random() - 0.5) * 3,
+                    rotation: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 8,
+                    opacity: 0.9,
+                    shape: Math.random() < 0.3 ? shapes[Math.floor(Math.random() * shapes.length)] : null,
+                });
+            }
+
+            let frame = 0;
+            const maxFrames = 200;
+
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                frame++;
+
+                confettiPieces.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotSpeed;
+                    p.opacity -= 0.003;
+                    if (p.opacity < 0) p.opacity = 0;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.globalAlpha = p.opacity;
+
+                    if (p.shape) {
+                        ctx.font = p.w + 'px sans-serif';
+                        ctx.fillText(p.shape, -p.w / 2, p.h / 2);
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    }
+                    ctx.restore();
+                });
+
+                if (frame < maxFrames) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            requestAnimationFrame(animateConfetti);
+        }
+
+        // ============================================================
+        //  GENTLE SPARKLES (for sad "no" finale)
+        // ============================================================
+        function triggerGentleSparkles() {
+            const sparkleEmojis = ['✨', '💫', '🐾', '🌸'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('span');
+                    sparkle.classList.add('burst-particle');
+                    sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+                    sparkle.style.left = Math.random() * 80 + 10 + '%';
+                    sparkle.style.top = Math.random() * 60 + 20 + '%';
+                    sparkle.style.setProperty('--bx', (Math.random() - 0.5) * 200 + 'px');
+                    sparkle.style.setProperty('--by', -(Math.random() * 150 + 50) + 'px');
+                    sparkle.style.setProperty('--br', (Math.random() * 180 - 90) + 'deg');
+                    sparkle.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+                    sparkle.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                    celebrationBurst.appendChild(sparkle);
+                    setTimeout(() => {
+                        if (sparkle.parentNode) sparkle.parentNode.removeChild(sparkle);
+                    }, 2000);
+                }, i * 60);
+            }
+        }
+
+        // ============================================================
+        //  RESIZE HANDLER FOR CANVAS
+        // ============================================================
+        window.addEventListener('resize', () => {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        });
+
+        // ============================================================
+        //  INITIAL SETUP
+        // ============================================================
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+
+        console.log('🐱💕 Hey Sadeepa! The page is ready!');
+        console.log('📧 EmailJS status:', emailJSReady ? '✅ Configured' : '⚠️ Not configured (see instructions in code)');
+        console.log('💡 Tip: Set up EmailJS at emailjs.com to get the answer in your inbox!');
+    </script>
+</body>
+</html>
